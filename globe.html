@@ -9,10 +9,13 @@ window.$RefreshSig$ = () => (type) => type;</script>
   <script type="module" src="/@vite/client"></script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Country Globe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Country Globe v1.1.0</title>
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Segoe UI',system-ui,sans-serif;color:#dfe9f3}
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Segoe UI',system-ui,sans-serif;color:#dfe9f3;
+    touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:10;font-size:12px;color:#9db8d4;
+    background:rgba(8,16,30,.8);border:1px solid #2c4a6e;border-radius:10px;padding:6px 14px;white-space:nowrap;pointer-events:none}
   #canvas-wrap{position:fixed;inset:0}
   #tooltip{position:fixed;pointer-events:none;background:rgba(10,20,35,.94);border:1px solid #3a6ea5;
     padding:6px 11px;border-radius:6px;font-size:13px;display:none;z-index:10;white-space:nowrap;line-height:1.5}
@@ -51,6 +54,7 @@ window.$RefreshSig$ = () => (type) => type;</script>
 <div id="canvas-wrap"></div>
 <div id="tooltip"></div>
 <div id="status">Loading…</div>
+<div id="hint">DRAG rotate · PINCH zoom · TAP country · scroll wheel zooms</div>
 <div id="hud">
   <input id="search" list="country-list" placeholder="Search country… (Enter)" autocomplete="off">
   <datalist id="country-list"></datalist>
